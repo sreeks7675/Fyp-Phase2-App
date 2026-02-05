@@ -3,7 +3,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Volume2, FileText, CheckCircle2 } from "lucide-react";
-
+import {API} from "@/config/api";
 type Language = "ta" | "en";
 
 interface Scheme {
@@ -57,7 +57,7 @@ export const SchemeRecommendations: React.FC<SchemeRecommendationsProps> = ({
     }
     setActiveSchemeId(scheme.id);
     try {
-      const res = await fetch("http://localhost:5070/scheme/explain", {
+      const res = await fetch(`${API.BACKEND}/scheme/explain`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

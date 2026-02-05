@@ -1,6 +1,6 @@
 import requests
 from pathlib import Path
-OLLAMA_URL="http://localhost:11434/api/generate"
+OLLAMA_URL="http://192.168.29.197:11434/api/generate"
 MODEL_NAME="phi4-mini:latest"
 PROMPT_PATH=Path(__file__).parent / "prompts" / "explain.txt"
 

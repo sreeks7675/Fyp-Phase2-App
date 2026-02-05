@@ -10,21 +10,28 @@ export default function Home() {
   const navigate = useNavigate();
   const [selectedLanguage, setSelectedLanguage] = useState<Language>("ta");
   const speak = (text: string) => {
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = selectedLanguage === "ta" ? "ta-IN" : "en-IN";
-    speechSynthesis.speak(utterance);
+    try {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = selectedLanguage === "ta" ? "ta-IN" : "en-IN";
+      // protect against environments where speechSynthesis isn't available or throws
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && speechSynthesis.speak) {
+        speechSynthesis.speak(utterance);
+      }
+    } catch (e) {
+      console.error('TTS speak failed:', e);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-surface">
+    <div className="min-h-screen bg-gradient-surface" style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
       {/* HEADER */}
       <header className="bg-kiosk-header text-white shadow-kiosk">
-        <div className="max-w-screen-xl mx-auto flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+        <div className="max-w-screen-xl mx-auto flex items-center justify-between px-6 py-4" style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
+          <div className="flex items-center gap-4" style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center" style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
               <Mic className="w-6 h-6" />
             </div>
-            <div>
+            <div style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
               <h1 className="text-2xl font-bold">
                 {selectedLanguage === "ta" ? "ஸ்மார்ட் வங்கி உதவியாளர்" : "Smart Banking Assistant"}
               </h1>
@@ -34,7 +41,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4" style={{paddingTop:"env(safe-area-inset-top)", paddingBottom:"env(safe-area-inset-bottom)"}}>
             <Badge className="bg-white/20 text-white border-white/30">
               {selectedLanguage === "ta" ? "தமிழ்" : "English"}
             </Badge>
@@ -66,7 +73,8 @@ export default function Home() {
               className="h-32 text-xl flex flex-col gap-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl shadow-lg"
               onClick={() => {
                 speak("திட்ட பரிந்துரை தொடங்கப்படுகிறது");
-                navigate("/scheme");
+                // delay navigation slightly so TTS doesn't interfere in WebView
+                setTimeout(() => navigate("/scheme"), 150);
               }}
             >
               <Landmark className="w-10 h-10" />
@@ -82,7 +90,7 @@ export default function Home() {
               className="h-32 text-xl flex flex-col gap-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl shadow-lg"
               onClick={() => {
                 speak("வங்கி தகவல் சேவைகள்");
-                navigate("/banking");
+                setTimeout(() => navigate("/banking"), 150);
               }}
             >
               <Wallet className="w-10 h-10" />

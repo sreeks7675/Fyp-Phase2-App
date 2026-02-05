@@ -13,7 +13,7 @@ def explain_scheme(context_text:str,language:str)->str:
     }
 
     response = requests.post(
-        "http://localhost:11434/api/generate",
+        "http://192.168.29.197:11434/api/generate",
         json=payload,
         timeout=300
     )

@@ -118,6 +118,9 @@ import { Button } from "@/components/ui/button";
 import { Volume2 } from "lucide-react";
 type Mode = "bank" | "education";
 type Language = "ta" | "en";
+import { useNavigate } from "react-router-dom";
+import {Browser} from "@capacitor/browser";
+import { API } from "@/config/api";
 
 const EXPLAIN_CARDS = [
   {
@@ -228,6 +231,7 @@ const EXPLAIN_CARDS = [
 ];
 
 export default function Banking() {
+  const navigate=useNavigate();
   const [language, setLanguage] = useState<Language>("ta");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [audioCache, setAudioCache] = useState<Record<string, string>>({});
@@ -273,7 +277,7 @@ export default function Banking() {
 
     // Else → fetch from backend
     try {
-      const res = await fetch("http://localhost:5050/explain", {
+      const res = await fetch(`${API.EXPLAIN}/explain`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -300,24 +304,25 @@ export default function Banking() {
       setPlayingId(null);
     }
   };
-  const redirectToBank = (bank: "SBI" | "HDFC") => {
+  const redirectToBank = async (bank: "SBI" | "HDFC") => {
     const urls = {
       SBI: "https://retail.onlinesbi.sbi/",
       HDFC: "https://netbanking.hdfcbank.com/",
     };
-    window.open(urls[bank], "_blank");
-  };
+
+    await Browser.open({
+      url: urls[bank],
+    });
+};
   return (
     <div className="p-6 space-y-8 max-w-screen-xl mx-auto">
       {/* HEADER */}
         <div className="flex items-center justify-between">
         {/* LEFT */}
         <div>
-            <Button
-            onClick={() => (window.location.href = "/")}
-            >
+            <Button onClick={() => navigate("/")}>
             {language === "en" ? "Back" : "பின்னுக்கு"}
-            </Button>
+          </Button>
         </div>
 
         {/* CENTER */}

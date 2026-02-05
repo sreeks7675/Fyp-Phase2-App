@@ -17,6 +17,7 @@ import { Input } from "../components/ui/input";
 import { Mic, Keyboard, Settings, Volume2, ArrowLeft } from 'lucide-react';
 import { getMatchingSchemes } from "@/data/schemeMatcher";
 // Mock/Type Definitions (To avoid internal import issues)
+import { useNavigate } from "react-router-dom";
 type Language = "ta" | "en";
 type AppStage = "data-collection" | "schemes" | "scheme-questions" | "application-form" | "success";
 interface Step { key: string; label: string; labelEn: string; }
@@ -38,7 +39,7 @@ const useToast = () => ({
         console.log(`${variant ? `[${variant}] ` : ''}[TOAST] ${title}: ${description}`);
     }
 });
-const API_BASE_URL = 'http://localhost:5001';
+//const API_BASE_URL = 'http://localhost:5001';
 
 const INITIAL_AGENT_STATE: AgentState = {
     user_id: null,
@@ -55,6 +56,7 @@ const SchemeVoice: React.FC = () => {
         window.addEventListener('resize', onResize);
         return () => window.removeEventListener('resize', onResize);
     }, []);
+    const navigate = useNavigate();
     const { toast } = useToast();
     const [inputMode, setInputMode] = useState<"voice" | "text">("voice");
     const [textInput, setTextInput] = useState("");
@@ -238,7 +240,9 @@ const SchemeVoice: React.FC = () => {
             <header className="bg-kiosk-header text-white shadow-kiosk">
                 <div className="max-w-screen-xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
                     <div className="flex items-center gap-4">
-                        <Button onClick={() => window.location.href="/"}>Home</Button>
+                        <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="text-white hover:bg-white/20">
+                            {selectedLanguage === "ta" ? "முகப்பு" : "Home"}
+                        </Button>
                         {stage !== "data-collection" && (
                             <Button variant="ghost" size="icon" onClick={handleBack} className="text-white hover:bg-white/20">
                                 <ArrowLeft className="w-6 h-6" />
@@ -430,6 +434,14 @@ const SchemeVoice: React.FC = () => {
                             }}
                         >
                             {selectedLanguage === "ta" ? "புதிய விண்ணப்பம்" : "New Application"}
+                        </Button>
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            className="mt-4"
+                            onClick={() => navigate("/")}
+                        >
+                            {selectedLanguage === "ta" ? "முகப்புக்கு செல்லவும்" : "Back to Home"}
                         </Button>
                         </div>
                     </Card>
