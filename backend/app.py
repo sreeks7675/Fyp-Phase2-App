@@ -15,7 +15,7 @@ def explain_scheme_api():
     if not scheme_id:
         return jsonify({"error":"schemeId is required"})
     context=load_scheme_text(scheme_id)
-    explanation=explain_scheme(context,language)
+    explanation=explain_scheme(context,language,scheme_id)
     audio_f=text_to_speech(explanation,language)
     return jsonify({
         "text":explanation,
@@ -25,4 +25,4 @@ def explain_scheme_api():
 def serve_scheme_elaboration(filename):
     return send_from_directory("scheme_explanation",filename)
 if __name__=="__main__":
-    app.run(port=5070,debug=True,threaded=True,use_reloader=False)
+    app.run(host="0.0.0.0",port=5070,debug=True,threaded=True,use_reloader=False)

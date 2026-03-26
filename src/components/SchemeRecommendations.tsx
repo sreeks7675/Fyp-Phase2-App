@@ -57,7 +57,7 @@ export const SchemeRecommendations: React.FC<SchemeRecommendationsProps> = ({
     }
     setActiveSchemeId(scheme.id);
     try {
-      const res = await fetch(`${API.BACKEND}/scheme/explain`, {
+      const res = await fetch("http://localhost:5070/scheme/explain", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -10,5 +10,6 @@ Topic: {topic}
 
 Rules:
 - Short sentences
+- Dont generate * or bold text
 - Friendly tone
 - No complex words or financial jargon

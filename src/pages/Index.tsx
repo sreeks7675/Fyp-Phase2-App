@@ -39,7 +39,7 @@ const useToast = () => ({
         console.log(`${variant ? `[${variant}] ` : ''}[TOAST] ${title}: ${description}`);
     }
 });
-//const API_BASE_URL = 'http://localhost:5001';
+const API_BASE_URL = 'http://localhost:5001';
 
 const INITIAL_AGENT_STATE: AgentState = {
     user_id: null,
